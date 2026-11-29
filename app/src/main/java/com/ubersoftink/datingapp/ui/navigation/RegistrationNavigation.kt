@@ -1,7 +1,10 @@
 package com.ubersoftink.datingapp.ui.navigation
 
+import android.widget.Toast
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.navigation.NavBackStackEntry
@@ -9,6 +12,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import com.ubersoftink.datingapp.ui.screens.ErrorScreen
+import com.ubersoftink.datingapp.ui.screens.LoadingScreen
 import com.ubersoftink.datingapp.ui.screens.code.CodeVerificationScreen
 import com.ubersoftink.datingapp.ui.screens.number.NumberScreen
 import com.ubersoftink.datingapp.ui.screens.profiledetails.InterestsScreen
@@ -17,6 +22,7 @@ import com.ubersoftink.datingapp.ui.screens.profiledetails.ProfileDetailsScreen
 import com.ubersoftink.datingapp.ui.screens.profiledetails.SexScreen
 import com.ubersoftink.datingapp.ui.screens.signup.SignUpScreen
 import com.ubersoftink.datingapp.ui.viewmodels.RegistrationViewModel
+import com.ubersoftink.datingapp.utils.NetworkResult
 
 fun NavGraphBuilder.registrationGraph(navController: NavHostController) {
     navigation(
@@ -92,17 +98,35 @@ fun NavGraphBuilder.registrationGraph(navController: NavHostController) {
 
         composable(route = Routes.ENABLE_NOTIFICATIONS) { backStackEntry ->
             val sharedViewModel = backStackEntry.sharedViewModel<RegistrationViewModel>(navController)
+            val context = LocalContext.current
 
-            val completeRegistrationAndNavigate = {
-                // sharedViewModel.sendToServer()
-                navController.navigate(Graph.MAIN) {
-                    popUpTo(Routes.ON_BOARDING) { inclusive = true }
+            LaunchedEffect(Unit) {
+                sharedViewModel.registrationResult.collect { result ->
+                    when(result){
+                        is NetworkResult.Success -> {
+                            navController.navigate(Graph.MAIN) {
+                                popUpTo(Routes.ON_BOARDING) { inclusive = true }
+                            }
+                        }
+                        is NetworkResult.Error -> {
+                            //Переделать на экран ошибки
+                            Toast.makeText(
+                                context,
+                                result.message ?: "Error",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                        is NetworkResult.Loading -> {
+                            //Экран загрузки
+                        }
+                    }
                 }
             }
 
             NotificationsScreen(
-                onSkipClick = completeRegistrationAndNavigate,
-                onNotifyClick = completeRegistrationAndNavigate
+                endRegistration = {
+                    sharedViewModel.submitRegistration()
+                },
             )
         }
     }

@@ -32,6 +32,10 @@ android {
             "API_KEY",
             "\"live_2LuKx38zGShWPwKTWWYT9Oem2dScbYd7zmmjc2tVNJCp7c53Rjzcj2y5Jx0e6ft7\""
         )
+        buildConfigField(
+            "String",
+            "SERVER_URL",
+            "\"http://10.0.2.2:8080\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -71,6 +75,9 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.text.google.fonts)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    //Encrypted Shared Preferences
+    implementation(libs.androidx.security.crypto)
 
     //Extended Icons
     implementation(libs.androidx.compose.material.icons.extended)

@@ -1,4 +1,4 @@
-package com.ubersoftink.datingapp.network
+package com.ubersoftink.datingapp.data.models
 
 data class TokenPair(
     val accessToken: String,

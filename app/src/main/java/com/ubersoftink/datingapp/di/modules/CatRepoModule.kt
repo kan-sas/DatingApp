@@ -2,6 +2,8 @@ package com.ubersoftink.datingapp.di.modules
 
 import com.ubersoftink.datingapp.data.CatsRepository
 import com.ubersoftink.datingapp.data.CatsRepositoryImpl
+import com.ubersoftink.datingapp.data.UserRepository
+import com.ubersoftink.datingapp.data.UserRepositoryImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -15,4 +17,9 @@ abstract class CatRepoModule {
     abstract fun bindCatsRepository(
         catsRepositoryImpl: CatsRepositoryImpl
     ): CatsRepository
+
+    @Binds
+    abstract fun bindUserRepository(
+        userRepositoryImpl: UserRepositoryImpl
+    ): UserRepository
 }

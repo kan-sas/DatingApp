@@ -8,10 +8,10 @@ data class UserRegistrationState(
     val birthDate: LocalDate? = null,
     val selectedGender: String? = null,
     val bio: List<String> = emptyList(),
-    val photos: MutableList<String> = mutableListOf(),
+    val photos: List<String> = emptyList(),
     val profilePicture: String? = null,
-    val showWarning: Boolean = false,
-    val buttonIsClickable: Boolean = false,
     val phoneNumber: String? = "",
     val verificationId: String? = "",
+    val showWarning: Boolean = false,
+    val buttonIsClickable: Boolean = false,
 )

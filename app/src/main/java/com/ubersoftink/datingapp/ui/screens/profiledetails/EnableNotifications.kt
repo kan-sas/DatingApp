@@ -28,8 +28,7 @@ import com.ubersoftink.datingapp.ui.theme.AppTypography
 
 @Composable
 fun NotificationsScreen(
-    onSkipClick: () -> Unit,
-    onNotifyClick: () -> Unit
+    endRegistration: () -> Unit,
 ) {
     val context = LocalContext.current
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -40,7 +39,7 @@ fun NotificationsScreen(
         }else{
             //Отклонил
         }
-        onNotifyClick()
+        endRegistration
     }
     Column(
         modifier = Modifier
@@ -56,7 +55,7 @@ fun NotificationsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             ClickableText(
-                onClick = onSkipClick,
+                onClick = endRegistration,
                 text = stringResource(R.string.skip),
                 style = AppTypography.titleLarge,
             )
@@ -103,14 +102,14 @@ fun NotificationsScreen(
                             context,
                             Manifest.permission.POST_NOTIFICATIONS
                         ) == PackageManager.PERMISSION_GRANTED -> {
-                            onNotifyClick()
+                            endRegistration
                         }
                         else -> {
                             permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                         }
                     }
                 } else {
-                    onNotifyClick()
+                    endRegistration
                 }
             },
             text = stringResource(R.string.i_want_to_be_notified),
@@ -123,7 +122,6 @@ fun NotificationsScreen(
 @Preview(showBackground = true)
 fun NotificationPreview(){
     NotificationsScreen(
-        onSkipClick = {},
-        onNotifyClick = {}
+        endRegistration = {},
     )
 }
