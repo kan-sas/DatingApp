@@ -90,16 +90,20 @@ class OtpViewModel: ViewModel() {
         context: Context,
         phoneNumber: String?
     ){
+        if (phoneNumber.isNullOrBlank()) {
+            Log.e("OtpViewModel", "Phone number is null or blank")
+            return
+        }
+
         val options = PhoneAuthOptions.newBuilder(Firebase.auth)
-            .setPhoneNumber(phoneNumber!!)
+            .setPhoneNumber(phoneNumber)
             .setTimeout(60L, TimeUnit.SECONDS)
             .setActivity(context as Activity)
             .setCallbacks(object : PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
                 override fun onVerificationCompleted(credential: PhoneAuthCredential) {
                     Firebase.auth.signInWithCredential(credential).addOnCompleteListener {
                         if (it.isSuccessful){
-                            //change to navigate to profile details
-                            //navController.navigate(Routes.SIGN_UP)
+                            signInAndFetchToken(credential)
                         }
                     }
                 }
@@ -159,20 +163,35 @@ class OtpViewModel: ViewModel() {
                     _state.value.verificationId!!,
                     codeString
                 )
-                Firebase.auth.signInWithCredential(credential)
-                    .addOnCompleteListener { task ->
-                        if (task.isSuccessful) {
-                            _state.update {
-                                it.copy(
-                                    isValid = true
-                                )
-                            }
-                        }
-                    }
+                signInAndFetchToken(credential)
             }catch (e: IllegalArgumentException){
                 _state.update { it.copy(isValid = false) }
             }
         }
+    }
+
+    private fun signInAndFetchToken(credential: PhoneAuthCredential) {
+        Firebase.auth.signInWithCredential(credential)
+            .addOnCompleteListener { signInTask ->
+                if (signInTask.isSuccessful) {
+                    Firebase.auth.currentUser?.getIdToken(true)
+                        ?.addOnSuccessListener { tokenResult ->
+                            _state.update {
+                                it.copy(
+                                    firebaseIdToken = tokenResult.token,
+                                    isValid = true
+                                )
+                            }
+                        }
+                        ?.addOnFailureListener { e ->
+                            Log.e("OtpViewModel", "Failed to fetch Firebase ID Token", e)
+                            _state.update { it.copy(isValid = false) }
+                        }
+                } else {
+                    Log.e("OtpViewModel", "Firebase signInWithCredential failed", signInTask.exception)
+                    _state.update { it.copy(isValid = false) }
+                }
+            }
     }
 
     private fun getPreviousFocusedIndex(currentIndex: Int?): Int?{

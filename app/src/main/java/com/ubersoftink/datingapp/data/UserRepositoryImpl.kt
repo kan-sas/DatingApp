@@ -2,9 +2,10 @@ package com.ubersoftink.datingapp.data
 
 import android.util.Log
 import com.ubersoftink.datingapp.data.local.TokenManager
+import com.ubersoftink.datingapp.data.models.FirebaseLoginRequestDto
 import com.ubersoftink.datingapp.data.models.TokenPair
 import com.ubersoftink.datingapp.data.models.UserRequestDto
-import com.ubersoftink.datingapp.network.AuthServiceImpl
+import com.ubersoftink.datingapp.network.AuthService
 import com.ubersoftink.datingapp.ui.viewmodels.UserRegistrationState
 import com.ubersoftink.datingapp.utils.NetworkResult
 import kotlinx.coroutines.flow.Flow
@@ -13,7 +14,7 @@ import javax.inject.Inject
 
 class UserRepositoryImpl @Inject constructor(
     private val tokenManager: TokenManager,
-    private val authServiceImpl: AuthServiceImpl
+    private val authService: AuthService
 ) : UserRepository {
 
     override fun saveUser(state: UserRegistrationState) : Flow<NetworkResult<TokenPair>> = flow{
@@ -25,14 +26,13 @@ class UserRepositoryImpl @Inject constructor(
             birthDate = formattedDate,
             gender = state.selectedGender,
             bio = state.bio,
-            phoneNumber = state.phoneNumber,
             pictures = state.photos,
-            verificationId = state.verificationId,
+            verificationId = state.firebaseIdToken,
             profilePictureUrl = state.profilePicture
         )
 
         kotlin.runCatching {
-            authServiceImpl.register(userDto)
+            authService.register(userDto)
         }
             .onSuccess { tokenPair ->
                 tokenManager.saveTokens(
@@ -43,6 +43,22 @@ class UserRepositoryImpl @Inject constructor(
             .onFailure { e ->
                 emit(NetworkResult.Error(data = null, message = "Api call failed!\n${e}"))
                 Log.e("RegTag", "Description: ", e)
+            }
+    }
+
+    override fun enterUser(firebaseToken: String): Flow<NetworkResult<TokenPair>> = flow {
+        kotlin.runCatching {
+            authService.login(FirebaseLoginRequestDto(verificationId = firebaseToken))
+        }
+            .onSuccess { tokenPair ->
+                tokenManager.saveTokens(
+                    accessToken = tokenPair.accessToken,
+                    refreshToken = tokenPair.refreshToken
+                )
+                emit(NetworkResult.Success(tokenPair))
+            }
+            .onFailure { e ->
+                emit(NetworkResult.Error(data = null, message = "Login failed!\n${e.message}"))
             }
     }
 }

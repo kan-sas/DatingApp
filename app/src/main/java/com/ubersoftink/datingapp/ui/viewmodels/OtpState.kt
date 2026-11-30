@@ -5,5 +5,6 @@ data class OtpState(
     val focusedIndex: Int? = 0,
     val isValid: Boolean? = null,
     val verificationId: String? = "",
-    val currentTime: Long = 0
+    val currentTime: Long = 0,
+    val firebaseIdToken: String? = null
 )

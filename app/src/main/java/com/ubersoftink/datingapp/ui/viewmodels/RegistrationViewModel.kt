@@ -45,7 +45,7 @@ class RegistrationViewModel @Inject constructor(
                         _registrationResult.emit(
                             NetworkResult.Error(
                                 data = null,
-                                message = result.message ?: "Не удалось завершить регистрацию"
+                                message = result.message ?: "Registration Failed"
                             )
                         )
                     }
@@ -65,6 +65,12 @@ class RegistrationViewModel @Inject constructor(
                 buttonIsClickable = true
             ) }
         }
+    }
+
+    fun setFirebaseToken(firebaseIdToken: String?){
+        _state.update { it.copy(
+            firebaseIdToken = firebaseIdToken
+        ) }
     }
 
     fun setPhoneVerificationData(verificationId: String?, phoneNumber: String?){

@@ -1,20 +1,14 @@
 package com.ubersoftink.datingapp.ui.screens.code
 
 import android.util.Log
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,22 +41,28 @@ import kotlinx.coroutines.delay
 fun CodeVerificationScreen(
     modifier: Modifier = Modifier,
     navigateUp: () -> Unit,
-    regViewModel: RegistrationViewModel = hiltViewModel<RegistrationViewModel>(),
+    verificationId: String?,
+    phoneNumber: String?,
     viewModel: OtpViewModel = hiltViewModel<OtpViewModel>(),
-    toProfileDetails: () -> Unit,
+    onVerified: (firebaseToken: String?) -> Unit,
 ){
-    val regState by regViewModel.state.collectAsState()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val focusRequesters = remember {
         (1..6).map { FocusRequester() }
     }
 
-    LaunchedEffect(regState.verificationId) {
-        if (regState.verificationId != null) {
-            viewModel.updateVerificationId(regState.verificationId)
+    LaunchedEffect(verificationId) {
+        if (verificationId != null) {
+            viewModel.updateVerificationId(verificationId)
         } else {
             Log.e("CodeVerification", "Verification ID is null")
+        }
+    }
+
+    LaunchedEffect(state.isValid, state.firebaseIdToken) {
+        if (state.isValid == true && !state.firebaseIdToken.isNullOrBlank()) {
+            onVerified(state.firebaseIdToken)
         }
     }
 
@@ -142,18 +142,13 @@ fun CodeVerificationScreen(
                     viewModel.onAction(action)
                 },
             )
-            state.isValid?.let{ isValid ->
-                if(isValid){
-                    toProfileDetails()
-                }else if(!isValid){
-                    Text(
-                        text = "Invalid OTP. Please try again.",
-                        color = Color.Red,
-                        fontSize = 16.sp,
-                        modifier = Modifier.padding(top = 8.dp)
-                    )
-                }
-                else null
+            if (state.isValid == false) {
+                Text(
+                    text = "Invalid OTP. Please try again.",
+                    color = Color.Red,
+                    fontSize = 16.sp,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
             }
             Spacer(modifier = Modifier.padding(40.dp))
             OtpKeyboard(
@@ -175,7 +170,7 @@ fun CodeVerificationScreen(
                 onClick = {
                     viewModel.phoneAuthentication(
                         context,
-                        phoneNumber = regState.phoneNumber
+                        phoneNumber = phoneNumber
                     )
                 },
                 colors = CardDefaults.cardColors(MaterialTheme.colorScheme.surface)
@@ -194,5 +189,5 @@ fun CodeVerificationScreen(
 @Composable
 @Preview(showBackground = true)
 fun CodeVerificationPreview(){
-    CodeVerificationScreen(navigateUp = {}, toProfileDetails = {})
+    CodeVerificationScreen(navigateUp = {}, phoneNumber = "", verificationId = "", onVerified = {})
 }

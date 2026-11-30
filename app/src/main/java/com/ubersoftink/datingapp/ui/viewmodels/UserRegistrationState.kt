@@ -14,4 +14,5 @@ data class UserRegistrationState(
     val verificationId: String? = "",
     val showWarning: Boolean = false,
     val buttonIsClickable: Boolean = false,
+    val firebaseIdToken: String? = null
 )

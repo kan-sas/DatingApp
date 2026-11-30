@@ -36,6 +36,8 @@ import com.ubersoftink.datingapp.ui.theme.primaryContainerLightMediumContrast
 fun SignUpContent(
     modifier: Modifier = Modifier,
     enterByPhoneNumberButton: () -> Unit,
+    topText: String,
+    middleText: String
 ){
     Column(
         modifier = modifier
@@ -50,7 +52,7 @@ fun SignUpContent(
             modifier.size(180.dp)
         )
         Text(
-            text = stringResource(R.string.sign_up_to_continue),
+            text = topText,
             fontWeight = FontWeight.Bold,
             style = AppTypography.titleLarge,
             color = MaterialTheme.colorScheme.onBackground,
@@ -94,7 +96,7 @@ fun SignUpContent(
         ) {
             Divider(modifier.weight(1f))
             Text(
-                text = stringResource(R.string.or_sign_up_with),
+                text = middleText,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = modifier.padding(horizontal = 8.dp)
             )
@@ -165,5 +167,9 @@ fun OutlinedContentButton(
 @Preview(showBackground = true)
 @Composable
 fun SignUpPreview(){
-    SignUpContent(enterByPhoneNumberButton = {})
+    SignUpContent(
+        enterByPhoneNumberButton = {},
+        topText = stringResource(R.string.sign_up_to_continue),
+        middleText = stringResource(R.string.or_sign_up_with)
+        )
 }
