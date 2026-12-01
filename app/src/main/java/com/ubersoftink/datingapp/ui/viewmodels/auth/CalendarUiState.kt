@@ -1,6 +1,4 @@
-package com.ubersoftink.datingapp.ui.viewmodels
-
-import java.time.Month
+package com.ubersoftink.datingapp.ui.viewmodels.auth
 
 data class CalendarUiState(
     val year: Int = 1995,

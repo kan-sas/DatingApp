@@ -12,7 +12,7 @@ import androidx.navigation.navigation
 import com.ubersoftink.datingapp.ui.screens.code.CodeVerificationScreen
 import com.ubersoftink.datingapp.ui.screens.number.NumberScreen
 import com.ubersoftink.datingapp.ui.screens.signup.SignInScreen
-import com.ubersoftink.datingapp.ui.viewmodels.LoginViewModel
+import com.ubersoftink.datingapp.ui.viewmodels.auth.LoginViewModel
 import com.ubersoftink.datingapp.utils.NetworkResult
 
 fun NavGraphBuilder.loginGraph(navController: NavHostController){

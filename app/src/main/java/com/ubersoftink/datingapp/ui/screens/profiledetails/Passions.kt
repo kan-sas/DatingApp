@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -31,7 +30,7 @@ import com.ubersoftink.datingapp.ui.components.ClickableText
 import com.ubersoftink.datingapp.ui.components.NavigateBackButton
 import com.ubersoftink.datingapp.ui.theme.AppTypography
 import com.ubersoftink.datingapp.ui.theme.primaryContainerLight
-import com.ubersoftink.datingapp.ui.viewmodels.RegistrationViewModel
+import com.ubersoftink.datingapp.ui.viewmodels.auth.RegistrationViewModel
 import com.ubersoftink.datingapp.utils.Interest
 
 @Composable

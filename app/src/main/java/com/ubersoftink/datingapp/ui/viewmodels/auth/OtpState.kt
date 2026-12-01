@@ -1,4 +1,4 @@
-package com.ubersoftink.datingapp.ui.viewmodels
+package com.ubersoftink.datingapp.ui.viewmodels.auth
 
 data class OtpState(
     val code : List<Int?> = (1..6).map { null },

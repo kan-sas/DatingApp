@@ -38,8 +38,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.text.isDigitsOnly
 import com.ubersoftink.datingapp.ui.theme.AppTypography
-import com.ubersoftink.datingapp.ui.viewmodels.OtpAction
-import com.ubersoftink.datingapp.ui.viewmodels.OtpState
+import com.ubersoftink.datingapp.ui.viewmodels.auth.OtpAction
+import com.ubersoftink.datingapp.ui.viewmodels.auth.OtpState
 
 @Composable
 fun OtpInputField(

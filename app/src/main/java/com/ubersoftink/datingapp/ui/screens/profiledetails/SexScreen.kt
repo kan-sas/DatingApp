@@ -29,7 +29,7 @@ import com.ubersoftink.datingapp.ui.components.ClickableText
 import com.ubersoftink.datingapp.ui.components.NavigateBackButton
 import com.ubersoftink.datingapp.ui.theme.AppTypography
 import com.ubersoftink.datingapp.ui.theme.primaryContainerLight
-import com.ubersoftink.datingapp.ui.viewmodels.RegistrationViewModel
+import com.ubersoftink.datingapp.ui.viewmodels.auth.RegistrationViewModel
 
 enum class Gender(val sex: String){
     MALE("Male"),

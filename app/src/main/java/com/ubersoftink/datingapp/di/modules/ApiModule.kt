@@ -1,5 +1,6 @@
 package com.ubersoftink.datingapp.di.modules
 
+import com.google.gson.Gson
 import com.ubersoftink.datingapp.network.TokenAuthenticator
 import com.ubersoftink.datingapp.BuildConfig
 import com.ubersoftink.datingapp.network.AuthInterceptor
@@ -31,6 +32,10 @@ object ApiModule {
     private const val BASE_URL = BuildConfig.BASE_URL
     private const val API_KEY = BuildConfig.API_KEY
     private const val SERVER_URL = BuildConfig.SERVER_URL
+
+    @Singleton
+    @Provides
+    fun providesGson(): Gson = Gson()
 
     @Singleton
     @Provides

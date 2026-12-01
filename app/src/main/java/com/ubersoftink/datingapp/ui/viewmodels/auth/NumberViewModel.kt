@@ -1,4 +1,4 @@
-package com.ubersoftink.datingapp.ui.viewmodels
+package com.ubersoftink.datingapp.ui.viewmodels.auth
 
 import android.app.Activity
 import android.content.Context

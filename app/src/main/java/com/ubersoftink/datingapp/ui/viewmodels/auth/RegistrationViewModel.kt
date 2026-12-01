@@ -1,10 +1,9 @@
-package com.ubersoftink.datingapp.ui.viewmodels
+package com.ubersoftink.datingapp.ui.viewmodels.auth
 
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ubersoftink.datingapp.data.UserRepository
-import com.ubersoftink.datingapp.ui.viewmodels.UserRegistrationState
 import com.ubersoftink.datingapp.utils.NetworkResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow

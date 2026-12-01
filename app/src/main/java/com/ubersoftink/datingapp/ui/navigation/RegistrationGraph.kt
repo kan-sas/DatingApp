@@ -21,7 +21,7 @@ import com.ubersoftink.datingapp.ui.screens.profiledetails.NotificationsScreen
 import com.ubersoftink.datingapp.ui.screens.profiledetails.ProfileDetailsScreen
 import com.ubersoftink.datingapp.ui.screens.profiledetails.SexScreen
 import com.ubersoftink.datingapp.ui.screens.signup.SignUpScreen
-import com.ubersoftink.datingapp.ui.viewmodels.RegistrationViewModel
+import com.ubersoftink.datingapp.ui.viewmodels.auth.RegistrationViewModel
 import com.ubersoftink.datingapp.utils.NetworkResult
 
 fun NavGraphBuilder.registrationGraph(navController: NavHostController) {

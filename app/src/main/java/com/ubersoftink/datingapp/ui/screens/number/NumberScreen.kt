@@ -31,7 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ubersoftink.datingapp.R
 import com.ubersoftink.datingapp.ui.components.ButtonWithText
 import com.ubersoftink.datingapp.ui.theme.AppTypography
-import com.ubersoftink.datingapp.ui.viewmodels.NumberViewModel
+import com.ubersoftink.datingapp.ui.viewmodels.auth.NumberViewModel
 
 @Composable
 fun NumberScreen(

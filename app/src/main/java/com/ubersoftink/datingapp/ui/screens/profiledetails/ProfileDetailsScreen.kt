@@ -39,7 +39,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -48,14 +47,13 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
 import com.ubersoftink.datingapp.R
 import com.ubersoftink.datingapp.ui.components.ButtonWithText
-import com.ubersoftink.datingapp.ui.components.ClickableText
 import com.ubersoftink.datingapp.ui.components.ProfileTextField
 import com.ubersoftink.datingapp.ui.theme.AppTypography
 import com.ubersoftink.datingapp.ui.theme.primaryContainerDark
 import com.ubersoftink.datingapp.ui.theme.primaryContainerLight
 import com.ubersoftink.datingapp.ui.theme.surfaceVariantLight
-import com.ubersoftink.datingapp.ui.viewmodels.CalendarViewModel
-import com.ubersoftink.datingapp.ui.viewmodels.RegistrationViewModel
+import com.ubersoftink.datingapp.ui.viewmodels.auth.CalendarViewModel
+import com.ubersoftink.datingapp.ui.viewmodels.auth.RegistrationViewModel
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 

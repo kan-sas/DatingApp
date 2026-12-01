@@ -12,7 +12,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -32,9 +31,8 @@ import com.ubersoftink.datingapp.R
 import com.ubersoftink.datingapp.ui.components.NavigateBackButton
 import com.ubersoftink.datingapp.ui.theme.AppTypography
 import com.ubersoftink.datingapp.ui.theme.primaryContainerDark
-import com.ubersoftink.datingapp.ui.viewmodels.OtpAction
-import com.ubersoftink.datingapp.ui.viewmodels.OtpViewModel
-import com.ubersoftink.datingapp.ui.viewmodels.RegistrationViewModel
+import com.ubersoftink.datingapp.ui.viewmodels.auth.OtpAction
+import com.ubersoftink.datingapp.ui.viewmodels.auth.OtpViewModel
 import kotlinx.coroutines.delay
 
 @Composable
