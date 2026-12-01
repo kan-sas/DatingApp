@@ -17,7 +17,7 @@ import com.ubersoftink.datingapp.utils.NetworkResult
 
 fun NavGraphBuilder.loginGraph(navController: NavHostController){
     navigation(
-        startDestination = Routes.LOGIN_NUMBER_ENTER,
+        startDestination = Routes.SIGN_IN,
         route = Graph.AUTHENTICATION
     ){
         composable(route = Routes.SIGN_IN){

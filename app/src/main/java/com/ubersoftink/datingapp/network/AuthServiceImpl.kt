@@ -1,6 +1,6 @@
 package com.ubersoftink.datingapp.network
 
-import com.ubersoftink.datingapp.data.models.FirebaseLoginRequestDto
+import com.ubersoftink.datingapp.data.models.LoginDto
 import com.ubersoftink.datingapp.data.models.TokenPair
 import com.ubersoftink.datingapp.data.models.UserRequestDto
 import retrofit2.http.Body
@@ -18,6 +18,6 @@ interface AuthServiceImpl: AuthService {
 
     @POST(LOGIN)
     override suspend fun login(
-        @Body request: FirebaseLoginRequestDto
+        @Body request: LoginDto
     ): TokenPair
 }

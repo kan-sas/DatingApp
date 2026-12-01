@@ -1,5 +1,5 @@
 package com.ubersoftink.datingapp.data.models
 
-data class FirebaseLoginRequestDto(
+data class LoginDto(
     val verificationId: String
 )

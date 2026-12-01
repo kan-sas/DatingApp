@@ -4,7 +4,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import com.ubersoftink.datingapp.ui.screens.MainScreen
+import com.ubersoftink.datingapp.ui.screens.main.MainScreen
 
 fun NavGraphBuilder.mainGraph(navController: NavHostController) {
     navigation(

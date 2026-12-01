@@ -2,7 +2,7 @@ package com.ubersoftink.datingapp.data
 
 import android.util.Log
 import com.ubersoftink.datingapp.data.local.TokenManager
-import com.ubersoftink.datingapp.data.models.FirebaseLoginRequestDto
+import com.ubersoftink.datingapp.data.models.LoginDto
 import com.ubersoftink.datingapp.data.models.TokenPair
 import com.ubersoftink.datingapp.data.models.UserRequestDto
 import com.ubersoftink.datingapp.network.AuthService
@@ -48,7 +48,7 @@ class UserRepositoryImpl @Inject constructor(
 
     override fun enterUser(firebaseToken: String): Flow<NetworkResult<TokenPair>> = flow {
         kotlin.runCatching {
-            authService.login(FirebaseLoginRequestDto(verificationId = firebaseToken))
+            authService.login(LoginDto(verificationId = firebaseToken))
         }
             .onSuccess { tokenPair ->
                 tokenManager.saveTokens(
