@@ -20,7 +20,7 @@ data class DiscoverUiState(
 )
 
 @HiltViewModel
-class DiscoverViewModel @Inject constructor(
+class MainViewModel @Inject constructor(
     private val catApiService: CatApiServiceImpl
 ) : ViewModel() {
 

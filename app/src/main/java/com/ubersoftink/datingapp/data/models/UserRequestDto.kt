@@ -6,7 +6,6 @@ data class UserRequestDto(
     val birthDate: String?,
     val gender: String?,
     val bio: List<String>,
-    val pictures: List<String>,
     val profilePictureUrl: String?,
     val verificationId: String?,
 )

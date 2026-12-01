@@ -8,7 +8,6 @@ data class UserRegistrationState(
     val birthDate: LocalDate? = null,
     val selectedGender: String? = null,
     val bio: List<String> = emptyList(),
-    val photos: List<String> = emptyList(),
     val profilePicture: String? = null,
     val phoneNumber: String? = "",
     val verificationId: String? = "",

@@ -63,7 +63,6 @@ import java.time.LocalDate
 @Composable
 fun ProfileDetailsScreen(
     modifier: Modifier = Modifier,
-    onSkipClick: () -> Unit,
     toSexScreen: () -> Unit,
     calendarViewModel: CalendarViewModel = hiltViewModel(),
     regViewModel: RegistrationViewModel = hiltViewModel(),
@@ -117,14 +116,6 @@ fun ProfileDetailsScreen(
             modifier = Modifier
                 .fillMaxSize()
         ) {
-            /*ClickableText(
-                onClick = onSkipClick,
-                modifier = Modifier
-                    .padding(top = 56.dp, end = 41.dp)
-                    .align(Alignment.End),
-                text = stringResource(R.string.skip),
-                style = AppTypography.titleLarge
-            )*/
             Spacer(modifier = Modifier.padding(60.dp))
             Text(
                 text = stringResource(R.string.profile_details),
@@ -265,7 +256,6 @@ fun WarningText(
 @Preview(showBackground = true)
 fun ProfileDetailsPreview(){
     ProfileDetailsScreen(
-        onSkipClick = {},
         toSexScreen = {},
     )
 }

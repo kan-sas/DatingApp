@@ -26,7 +26,6 @@ class UserRepositoryImpl @Inject constructor(
             birthDate = formattedDate,
             gender = state.selectedGender,
             bio = state.bio,
-            pictures = state.photos,
             verificationId = state.firebaseIdToken,
             profilePictureUrl = state.profilePicture
         )

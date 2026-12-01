@@ -72,7 +72,6 @@ fun NavGraphBuilder.registrationGraph(navController: NavHostController) {
 
             ProfileDetailsScreen(
                 regViewModel = sharedViewModel,
-                onSkipClick = { navController.navigate(Routes.I_AM) },
                 toSexScreen = { navController.navigate(Routes.I_AM) }
             )
         }
