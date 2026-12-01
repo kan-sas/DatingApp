@@ -35,9 +35,7 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
             try {
-                // Загружаем 15 картинок котиков и разбиваем их на несколько профилей
-                // с разным количеством фото (3, 2, 4, 1...), чтобы протестировать индикатор
-                val cats = catApiService.getImages() // Поправь название метода, если в CatApiServiceImpl он называется иначе
+                val cats = catApiService.getImages()
                 val mockProfiles = buildMockProfilesFromCats(cats)
                 _uiState.update {
                     it.copy(
